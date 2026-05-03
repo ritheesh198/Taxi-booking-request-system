@@ -1,0 +1,73 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Taxi {
+    int id;
+    string location;
+    bool available;
+};
+
+struct Request {
+    string customerName;
+    string pickup;
+    string drop;
+};
+
+int main() {
+    int n;
+    cout << "Enter number of taxis: ";
+    cin >> n;
+
+    Taxi taxis[50];
+
+    // Initialize taxis
+    for (int i = 0; i < n; i++) {
+        taxis[i].id = i + 1;
+        cout << "Enter location of Taxi " << taxis[i].id << ": ";
+        cin >> taxis[i].location;
+        taxis[i].available = true;
+    }
+
+    Request req;
+    cout << "\nEnter Customer Name: ";
+    cin >> req.customerName;
+    cout << "Enter Pickup Location: ";
+    cin >> req.pickup;
+    cout << "Enter Drop Location: ";
+    cin >> req.drop;
+
+    int assignedTaxi = -1;
+
+    // Find first available taxi
+    for (int i = 0; i < n; i++) {
+        if (taxis[i].available && taxis[i].location == req.pickup) {
+            assignedTaxi = i;
+            break;
+        }
+    }
+
+    // If exact match not found, assign any available taxi
+    if (assignedTaxi == -1) {
+        for (int i = 0; i < n; i++) {
+            if (taxis[i].available) {
+                assignedTaxi = i;
+                break;
+            }
+        }
+    }
+
+    // Output result
+    if (assignedTaxi != -1) {
+        taxis[assignedTaxi].available = false;
+        taxis[assignedTaxi].location = req.drop;
+
+        cout << "\nTaxi Assigned Successfully!\n";
+        cout << "Taxi ID: " << taxis[assignedTaxi].id << endl;
+        cout << "Driver moving from " << req.pickup << " to " << req.drop << endl;
+    } else {
+        cout << "\nNo Taxi Available!\n";
+    }
+
+    return 0;
+}
